@@ -213,20 +213,16 @@ fields:
     defn: "The body of the message in the last commit in the checkout branch."
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_date"
-    status: deprecation_planned
-    deprecation_at: 2027-06-01
+    defn: "The committer date of the last commit in the checkout branch."
     supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_email"
-    status: deprecation_planned
-    deprecation_at: 2027-06-01
+    defn: "The email address of the committer of the last commit in the checkout branch."
     supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_login"
-    status: deprecation_planned
-    deprecation_at: 2027-06-01
+    defn: "The login, at the vcs provider, of the committer of the last commit in the checkout branch."
     supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_name"
-    status: deprecation_planned
-    deprecation_at: 2027-06-01
+    defn: "The name of the committer of the last commit in the checkout branch."
     supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.subject"
     defn: "The subject of the message in the last commit in the checkout branch."

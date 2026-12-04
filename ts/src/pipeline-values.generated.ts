@@ -565,29 +565,33 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
   {
     name: 'pipeline.git.commit.committer_date',
     type: 'string',
-    status: 'deprecation_planned',
-    deprecatedAt: '2027-06-01',
+    description:
+      'The committer date of the last commit in the checkout branch.',
+    status: 'active',
     supportedProviders: ['github_oauth', 'gitlab'],
   },
   {
     name: 'pipeline.git.commit.committer_email',
     type: 'string',
-    status: 'deprecation_planned',
-    deprecatedAt: '2027-06-01',
+    description:
+      'The email address of the committer of the last commit in the checkout branch.',
+    status: 'active',
     supportedProviders: ['github_oauth', 'gitlab'],
   },
   {
     name: 'pipeline.git.commit.committer_login',
     type: 'string',
-    status: 'deprecation_planned',
-    deprecatedAt: '2027-06-01',
+    description:
+      'The login, at the vcs provider, of the committer of the last commit in the checkout branch.',
+    status: 'active',
     supportedProviders: ['github_oauth', 'gitlab'],
   },
   {
     name: 'pipeline.git.commit.committer_name',
     type: 'string',
-    status: 'deprecation_planned',
-    deprecatedAt: '2027-06-01',
+    description:
+      'The name of the committer of the last commit in the checkout branch.',
+    status: 'active',
     supportedProviders: ['github_oauth', 'gitlab'],
   },
   {
