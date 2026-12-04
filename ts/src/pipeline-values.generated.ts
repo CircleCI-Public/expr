@@ -1477,6 +1477,7 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     type: 'string',
     status: 'deprecated',
     deprecatedAt: '2026-08-01',
+    replacedBy: 'pipeline.event.provider_actor_id',
     supportedProviders: ['github_app', 'github_server'],
   },
   {
