@@ -55,6 +55,7 @@ fields:
   - name: "pipeline.event.context.github.sha"
     domain: git-shas
     defn: "Identifies the commit to which the notification about the pipeline outcome will be sent."
+    private: true
   - name: "pipeline.event.context.stack.base.ref"
     domain: git-branches
     defn: "The name of the branch the pull request's stack targets."
@@ -147,13 +148,13 @@ fields:
   - name: "pipeline.git.commit.body"
     defn: "The body of the message in the last commit in the checkout branch."
   - name: "pipeline.git.commit.committer_date"
-    deprecation_at: 2026-09-01
+    deprecation_at: 2027-06-01
   - name: "pipeline.git.commit.committer_email"
-    deprecation_at: 2026-09-01
+    deprecation_at: 2027-06-01
   - name: "pipeline.git.commit.committer_login"
-    deprecation_at: 2026-09-01
+    deprecation_at: 2027-06-01
   - name: "pipeline.git.commit.committer_name"
-    deprecation_at: 2026-09-01
+    deprecation_at: 2027-06-01
   - name: "pipeline.git.commit.subject"
     defn: "The subject of the message in the last commit in the checkout branch."
   - name: "pipeline.git.commit.url"
@@ -195,7 +196,7 @@ fields:
     defn: "The set of customer parameters that characterizes the pipeline. Multiple such entries can be present, with the wildcard being a non-empty string and the value a string, number, or boolean."
   - name: "pipeline.project.git_url"
     domain: urls
-    deprecation_at: 2027-01-01
+    deprecation_at: 2027-07-01
   - name: "pipeline.project.slug"
     domain: project-slugs
     defn: "The unique slug for the project for which the pipeline is being run."
@@ -211,7 +212,7 @@ fields:
     defn: "UUID of the schedule record that triggered the pipeline. Populated only for schedule-triggered pipelines."
   - name: "pipeline.schedule.name"
     defn: "Human-readable name of the schedule that triggered the pipeline. Populated only for schedule-triggered pipelines."
-    deprecation_at: 2027-01-01
+    deprecation_at: 2027-07-01
     replaced_by: "pipeline.trigger.name"
   - name: "pipeline.trigger.id"
     type: uuid
@@ -229,12 +230,13 @@ fields:
   - name: "pipeline.trigger_parameters.circleci.actor_id"
     type: uuid
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.config_source_id"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.event_action"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.event_time"
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.received_at"
@@ -243,67 +245,70 @@ fields:
     replaced_by: "pipeline.event.name"
   - name: "pipeline.trigger_parameters.circleci.provider_actor_id"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.provider_login"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.provider_name"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.trigger_id"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.circleci.trigger_type"
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.type"
   - name: "pipeline.trigger_parameters.event.description"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.event.title"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.author_avatar_url"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.author_login"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.branch"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.checkout_sha"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.checkout_url"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.commit_author_email"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.commit_author_name"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.commit_message"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.default_branch"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.ref"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.repo_name"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.repo_owner"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.repo_url"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.git.tag"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.action"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.branch"
     deprecation_at: 2026-08-01
   - name: "pipeline.trigger_parameters.github_app.checkout_sha"
@@ -311,7 +316,7 @@ fields:
     replaced_by: "pipeline.git.revision"
   - name: "pipeline.trigger_parameters.github_app.commit_author_email"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.commit_author_name"
     deprecation_at: 2026-08-01
   - name: "pipeline.trigger_parameters.github_app.commit_message"
@@ -328,34 +333,36 @@ fields:
     replaced_by: "pipeline.git.commit.subject"
   - name: "pipeline.trigger_parameters.github_app.default_branch"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.forced"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.full_ref"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.label_name"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.owner"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.pull_request_draft"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.pull_request_head_sha"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.pull_request_merged"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.ref"
     deprecation_at: 2026-08-01
   - name: "pipeline.trigger_parameters.github_app.repo_full_name"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.repo_id"
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.repo_name"
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.name"
@@ -363,7 +370,8 @@ fields:
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.url"
   - name: "pipeline.trigger_parameters.github_app.tag"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.github_app.user_avatar"
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.sender.avatar_url"
@@ -371,60 +379,62 @@ fields:
     deprecation_at: 2026-08-01
   - name: "pipeline.trigger_parameters.github_app.user_name"
     deprecation_at: 2026-08-01
-    replaced_by: "pipeline.event.github.sender.login"
+    replaced_by: "pipeline.event.provider_login"
   - name: "pipeline.trigger_parameters.github_app.user_username"
     deprecation_at: 2026-08-01
-    replaced_by: "pipeline.event.github.sender.login"
+    replaced_by: "pipeline.event.provider_login"
   - name: "pipeline.trigger_parameters.github_app.web_url"
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.url"
   - name: "pipeline.trigger_parameters.gitlab.action"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.gitlab.branch"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.checkout_sha"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_author_email"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_author_name"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_message"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_sha"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_timestamp"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.commit_title"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.default_branch"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.is_fork_merge_request"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.project_id"
     private: true
-    deprecation_at: 2027-01-01
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.gitlab.ref"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.repo_name"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.repo_url"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.tag"
-    deprecation_at: 2026-09-01
+    private: true
+    deprecation_at: 2026-09-21
   - name: "pipeline.trigger_parameters.gitlab.type"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.user_id"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.user_name"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.user_avatar"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.user_username"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.web_url"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.gitlab.x_gitlab_event_id"
-    deprecation_at: 2027-08-01
+    deprecation_at: 2027-03-01
   - name: "pipeline.trigger_parameters.webhook.body"
     defn: "The request body of the custom webhook that triggered the pipeline run. This will be truncated if exceeds the maximum pipeline value length."
   - name: "pipeline.trigger_source"
@@ -434,31 +444,32 @@ fields:
     defn: "The trigger source category indicating how the pipeline was initiated; one of webhook, api, scheduled_pipeline, or schedule (the last being specific to schedule workflows)."
   - name: "pipeline.vcs.event_type"
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.origin_repository_id"
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.origin_repository_url"
     domain: urls
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.repository_url"
     domain: urls
     defn: "The vcs provider url of the checkout source."
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.revision"
     domain: git-shas
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.target_repository_id"
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
   - name: "pipeline.vcs.target_repository_url"
     domain: urls
     private: true
-    deprecation_at: 2026-09-01
+    deprecation_at: 2027-07-01
+    replaced_by: "pipeline.git.repo_url"
   - name: "pipeline.vcs.type"
     domain: providers
     private: true
-    deprecation_at: 2026-08-02
+    deprecation_at: 2027-07-01
