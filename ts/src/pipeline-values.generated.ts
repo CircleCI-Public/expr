@@ -403,8 +403,8 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
   {
     name: 'pipeline.event.provider_actor_id',
     type: 'string',
-    description: "Identifies the provider's user that triggered the pipeline.",
-    private: true,
+    description:
+      'Identifies the actor that triggered the pipeline: their vcs provider id for vcs events, or a CircleCI id for others, such as schedules and API calls.',
     status: 'active',
     supportedProviders: [
       'github_app',
@@ -494,7 +494,15 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     type: 'string',
     description: 'The author date of the last commit in the checkout branch.',
     status: 'active',
-    supportedProviders: ['github_oauth', 'bitbucket_cloud', 'gitlab'],
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'bitbucket_cloud',
+      'origin',
+      'gitlab',
+      'forgejo',
+    ],
   },
   {
     name: 'pipeline.git.commit.author_email',
@@ -502,7 +510,6 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     domain: 'emails',
     description:
       'The email address of the author of the last commit in the checkout branch.',
-    private: true,
     status: 'active',
     supportedProviders: [
       'github_app',
@@ -518,13 +525,12 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     name: 'pipeline.git.commit.author_login',
     type: 'string',
     description:
-      'The login name, at the vcs provider, of the author of the last commit in the checkout branch.',
+      'The login, at the vcs provider, of the author of the last commit in the checkout branch.',
     status: 'active',
     supportedProviders: [
       'github_app',
       'github_server',
       'github_oauth',
-      'origin',
       'gitlab',
       'forgejo',
     ],
@@ -534,7 +540,6 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     type: 'string',
     description:
       'The name of the author of the last commit in the checkout branch.',
-    private: true,
     status: 'active',
     supportedProviders: [
       'github_app',
@@ -543,6 +548,20 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
       'bitbucket_cloud',
       'origin',
       'gitlab',
+      'forgejo',
+    ],
+  },
+  {
+    name: 'pipeline.git.commit.author_provider_id',
+    type: 'string',
+    description:
+      "The vcs provider's identifier for the author of the last commit in the checkout branch.",
+    status: 'active',
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'bitbucket_cloud',
       'forgejo',
     ],
   },
@@ -568,15 +587,30 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     description:
       'The committer date of the last commit in the checkout branch.',
     status: 'active',
-    supportedProviders: ['github_oauth', 'gitlab'],
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'origin',
+      'gitlab',
+      'forgejo',
+    ],
   },
   {
     name: 'pipeline.git.commit.committer_email',
     type: 'string',
+    domain: 'emails',
     description:
       'The email address of the committer of the last commit in the checkout branch.',
     status: 'active',
-    supportedProviders: ['github_oauth', 'gitlab'],
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'origin',
+      'gitlab',
+      'forgejo',
+    ],
   },
   {
     name: 'pipeline.git.commit.committer_login',
@@ -584,7 +618,13 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     description:
       'The login, at the vcs provider, of the committer of the last commit in the checkout branch.',
     status: 'active',
-    supportedProviders: ['github_oauth', 'gitlab'],
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'gitlab',
+      'forgejo',
+    ],
   },
   {
     name: 'pipeline.git.commit.committer_name',
@@ -592,7 +632,27 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     description:
       'The name of the committer of the last commit in the checkout branch.',
     status: 'active',
-    supportedProviders: ['github_oauth', 'gitlab'],
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'origin',
+      'gitlab',
+      'forgejo',
+    ],
+  },
+  {
+    name: 'pipeline.git.commit.committer_provider_id',
+    type: 'string',
+    description:
+      "The vcs provider's identifier for the committer of the last commit in the checkout branch.",
+    status: 'active',
+    supportedProviders: [
+      'github_app',
+      'github_server',
+      'github_oauth',
+      'forgejo',
+    ],
   },
   {
     name: 'pipeline.git.commit.subject',

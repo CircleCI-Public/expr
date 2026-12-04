@@ -168,8 +168,7 @@ fields:
     defn: "Normalized event name string indicating the trigger event type (e.g., push, pull_request, api, schedule)."
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.provider_actor_id"
-    defn: "Identifies the provider's user that triggered the pipeline."
-    private: true
+    defn: "Identifies the actor that triggered the pipeline: their vcs provider id for vcs events, or a CircleCI id for others, such as schedules and API calls."
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.provider_login"
     defn: "The login of the actor that triggered the pipeline: their vcs provider login for vcs events, or a CircleCI value for others, such as schedules and API calls."
@@ -196,34 +195,39 @@ fields:
     supported_providers: [github_app, github_server]
   - name: "pipeline.git.commit.author_date"
     defn: "The author date of the last commit in the checkout branch."
-    supported_providers: [github_oauth, bitbucket_cloud, gitlab]
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.author_email"
     domain: emails
     defn: "The email address of the author of the last commit in the checkout branch."
-    private: true
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.author_login"
-    defn: "The login name, at the vcs provider, of the author of the last commit in the checkout branch."
-    supported_providers: [github_app, github_server, github_oauth, origin, gitlab, forgejo]
+    defn: "The login, at the vcs provider, of the author of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, gitlab, forgejo]
   - name: "pipeline.git.commit.author_name"
     defn: "The name of the author of the last commit in the checkout branch."
-    private: true
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
+  - name: "pipeline.git.commit.author_provider_id"
+    defn: "The vcs provider's identifier for the author of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, forgejo]
   - name: "pipeline.git.commit.body"
     defn: "The body of the message in the last commit in the checkout branch."
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_date"
     defn: "The committer date of the last commit in the checkout branch."
-    supported_providers: [github_oauth, gitlab]
+    supported_providers: [github_app, github_server, github_oauth, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_email"
+    domain: emails
     defn: "The email address of the committer of the last commit in the checkout branch."
-    supported_providers: [github_oauth, gitlab]
+    supported_providers: [github_app, github_server, github_oauth, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_login"
     defn: "The login, at the vcs provider, of the committer of the last commit in the checkout branch."
-    supported_providers: [github_oauth, gitlab]
+    supported_providers: [github_app, github_server, github_oauth, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_name"
     defn: "The name of the committer of the last commit in the checkout branch."
-    supported_providers: [github_oauth, gitlab]
+    supported_providers: [github_app, github_server, github_oauth, origin, gitlab, forgejo]
+  - name: "pipeline.git.commit.committer_provider_id"
+    defn: "The vcs provider's identifier for the committer of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, forgejo]
   - name: "pipeline.git.commit.subject"
     defn: "The subject of the message in the last commit in the checkout branch."
     supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
