@@ -66,7 +66,7 @@ an expression too deeply nested to parse is reported as an error.
 `@circleci/expr/pipeline-values` has the fields of the
 [pipeline values registry](../domains/resources/com/circleci/expr/domains/pipeline-values.yml);
 private fields are valid but not offered as completions, and fields are
-deprecated from their deprecation date (`pipelineValueVariables({ now })`).
+deprecated, or pending deprecation, by their registry `status`.
 
 ## Differences from the Go and Java implementations
 
