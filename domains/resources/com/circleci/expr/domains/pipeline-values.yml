@@ -1,32 +1,8 @@
-# This is the authoritative reference for pipeline value fields. It should
-# eventually generate the following artifacts:
-#
-# * The default-pipeline-values var in
-#   https://github.com/circleci/orb-service/blob/main/server/src/orb_service/constants.clj
-# * The external docs
-#   https://github.com/circleci/circleci-docs/blob/main/docs/guides/modules/ROOT/partials/pipelines-and-triggers/pipeline-values.adoc
-# * The cli package config validation in
-#   https://github.com/CircleCI-Public/circleci-cli/blob/main/config/pipeline.go#
-#
-# It should also be consistent with or replace:
-#
-# * Some internal docs
-#   https://circleci.atlassian.net/wiki/spaces/PES/pages/7490338830/New+pipeline+values
-# * Notifactions uses
-#   https://circleci.atlassian.net/wiki/spaces/NOTIFY/pages/8019148862/Pipeline+Values
-# * Pipelines uses
-#   https://circleci.atlassian.net/wiki/spaces/CEI/pages/7089881300/Actor+Inputs+to+the+Pipelines+API
+# This is the authoritative reference for pipeline value fields.
 #
 # These data are declared in the expr package so that exprs evaluated in a
 # pipeline values context can have default (nil) values for all valid pipeline
 # value fields, regardless of their presence in a build.
-#
-# Deprecation dates (deprecation_at):
-#   2026-08-01 — GitHub App trigger_parameters migrated to pipeline.event.github.* / pipeline.git.*
-#   2026-08-02 — pipeline.vcs.* fields temporarily retained in the registry; still in use, remove once fully migrated away
-#   2026-09-01 — Blocked on outbound webhooks migration; remove once webhooks no longer depend on these fields
-#   2027-01-01 — Legacy trigger_parameters (circleci, git) and pipeline.project.git_url; needs deprecating, no replacement yet
-#   2027-08-01 — GitLab trigger_parameters retained until GitLab consolidation completes
 
 version: 1.0
 
@@ -34,10 +10,7 @@ version: 1.0
 # type: the scalar type of the value, defaults to string
 # domain: indicates constraints on valid types and specifies valid interpretations
 # defn: the definition, generally a sentence fragment beginning with the implicit prefix "The $name field..." ending with a period, suitable for presentation to system operators and users
-# aliases: a list of field aliases which repeat the pipeline value
-# notes: from and for system operators, critical uses or confusing terminology
 # private: boolean indicating the field is not publicly documented
-# source: the system responsible for populating the field. The default is assumed to be soc-integrations or circle
 fields:
   - name: "pipeline.config.file_path"
     defn: "The path to the CircleCI configuration file within the config repository, relative to the repo root."
@@ -59,25 +32,18 @@ fields:
     type: uuid
     domain: config-sources
     defn: "Identifies the definition of the pipeline, including its checkout and config sources."
-    notes: "This identifies a config_source record in soc-integrations."
   - name: "pipeline.deploy.component_name"
     defn: "The name of the deployable component targeted by this pipeline, injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.deploy.current_version"
     defn: "The version string of the currently deployed component, injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.deploy.environment_name"
     defn: "The name of the target deployment environment (e.g., production, staging), injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.deploy.namespace"
     defn: "The deployment namespace within the target environment, injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.deploy.reason"
     defn: "A string describing why the deployment or rollback was triggered, injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.deploy.target_version"
     defn: "The version string of the component to be deployed or rolled back to, injected by the deploy orchestration system."
-    source: unknown
   - name: "pipeline.event.action"
     defn: "The specific action associated with the triggering event (e.g., opened, synchronize, closed for pull request events). For event types with no action subtype, this value is identical to pipeline.event.name."
   - name: "pipeline.event.circleci_actor_id"
@@ -150,7 +116,6 @@ fields:
     type: string
   - name: "pipeline.event.name"
     defn: "Normalized event name string indicating the trigger event type (e.g., push, pull_request, api, schedule)."
-    notes: "Possibly an alias for pipeline.event.action"
   - name: "pipeline.event.provider_actor_id"
     defn: "Identifies the provider's user that triggered the pipeline."
     private: true
@@ -194,9 +159,6 @@ fields:
   - name: "pipeline.git.commit.url"
     domain: urls
     defn: "The vcs provider url of the last commit in the checkout branch."
-  - name: "pipeline.git.origin_repo_id"
-  - name: "pipeline.git.origin_repo_url"
-    domain: urls
   - name: "pipeline.git.repo_id"
     defn: "The vcs provider's identifier for the checkout repository."
   - name: "pipeline.git.repo_name"
@@ -217,23 +179,18 @@ fields:
   - name: "pipeline.git.tag"
     domain: git-tags
     defn: "The name of the git tag being checked out. Not populated when checking out a branch."
-  - name: "pipeline.git.target_repo_url"
-    domain: urls
   - name: "pipeline.id"
     type: uuid
     domain: pipelines
     defn: "Identifies the triggered pipeline."
-    source: builds-service
   - name: "pipeline.integration_source"
     domain: providers
-    defn: "The pipeline type determined by checkout provider (e.g., github_app, github, bitbucket, bitbucket_dc, gitlab). Used by workflows-conductor to gate SSH key requirements, by execution to determine checkout strategy, and by notifications to determine commit status update behaviour."
-    notes: "Used by the workflows conductor to determine if a build should be blocked due to a missing SSH key. Also used by notifications to determine how to do commit status updates."
+    defn: "The pipeline type determined by checkout provider (e.g., github_app, github, bitbucket, bitbucket_dc, gitlab)."
   - name: "pipeline.name"
-    defn: "Human-readable name of the pipeline definition, as stored in the config source record in soc-integrations."
+    defn: "Human-readable name of the pipeline definition."
   - name: "pipeline.number"
     type: uint
-    defn: "Monotonically incrementing integer scoped to the project, assigned by builds-service at pipeline creation."
-    source: builds-service
+    defn: "Monotonically incrementing integer scoped to the project, assigned at pipeline creation."
   - name: "pipeline.parameters.*"
     defn: "The set of customer parameters that characterizes the pipeline. Multiple such entries can be present, with the wildcard being a non-empty string and the value a string, number, or boolean."
   - name: "pipeline.project.git_url"

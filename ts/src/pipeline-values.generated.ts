@@ -368,15 +368,6 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
       'The vcs provider url of the last commit in the checkout branch.',
   },
   {
-    name: 'pipeline.git.origin_repo_id',
-    type: 'string',
-  },
-  {
-    name: 'pipeline.git.origin_repo_url',
-    type: 'string',
-    domain: 'urls',
-  },
-  {
     name: 'pipeline.git.repo_id',
     type: 'string',
     description: "The vcs provider's identifier for the checkout repository.",
@@ -420,11 +411,6 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
       'The name of the git tag being checked out. Not populated when checking out a branch.',
   },
   {
-    name: 'pipeline.git.target_repo_url',
-    type: 'string',
-    domain: 'urls',
-  },
-  {
     name: 'pipeline.id',
     type: 'uuid',
     domain: 'pipelines',
@@ -435,19 +421,18 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
     type: 'string',
     domain: 'providers',
     description:
-      'The pipeline type determined by checkout provider (e.g., github_app, github, bitbucket, bitbucket_dc, gitlab). Used by workflows-conductor to gate SSH key requirements, by execution to determine checkout strategy, and by notifications to determine commit status update behaviour.',
+      'The pipeline type determined by checkout provider (e.g., github_app, github, bitbucket, bitbucket_dc, gitlab).',
   },
   {
     name: 'pipeline.name',
     type: 'string',
-    description:
-      'Human-readable name of the pipeline definition, as stored in the config source record in soc-integrations.',
+    description: 'Human-readable name of the pipeline definition.',
   },
   {
     name: 'pipeline.number',
     type: 'uint',
     description:
-      'Monotonically incrementing integer scoped to the project, assigned by builds-service at pipeline creation.',
+      'Monotonically incrementing integer scoped to the project, assigned at pipeline creation.',
   },
   {
     name: 'pipeline.parameters.*',
