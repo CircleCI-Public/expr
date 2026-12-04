@@ -11,465 +11,737 @@ version: 1.0
 # domain: indicates constraints on valid types and specifies valid interpretations
 # defn: the definition, generally a sentence fragment beginning with the implicit prefix "The $name field..." ending with a period, suitable for presentation to system operators and users
 # private: boolean indicating the field is not publicly documented
+# status: defaults to active; one of
+#   active: the field is current
+#   deprecation_planned: new code should not use the field, but customers are not yet warned about it
+#   deprecated: the field is deprecated and customers are warned about it
+# deprecation_at: the date the field is, or is planned to be, deprecated; set unless status is active
+# replaced_by: the field to use instead, for a deprecated or deprecation_planned field
+# supported_providers: the providers that populate the field at least sometimes, from github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo
 fields:
   - name: "pipeline.config.file_path"
     defn: "The path to the CircleCI configuration file within the config repository, relative to the repo root."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.ref"
     defn: "The full Git ref (e.g., refs/heads/main) used to fetch the configuration file from the config repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.config.repository.name"
     defn: "The name of the config source repository, in the format owner/repo-name."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.repository.url"
     defn: "The VCS provider URL of the config source repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.config.file_type"
     defn: "The config file type, defaults to circleci."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.sha"
     defn: "The Git SHA of the commit from which the configuration file was fetched."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config_source"
     domain: providers
     defn: "Specifies the provider of the pipeline build config."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.definition.id"
     type: uuid
     domain: config-sources
     defn: "Identifies the definition of the pipeline, including its checkout and config sources."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.deploy.component_name"
     defn: "The name of the deployable component targeted by this pipeline, injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.deploy.current_version"
     defn: "The version string of the currently deployed component, injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.deploy.environment_name"
     defn: "The name of the target deployment environment (e.g., production, staging), injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.deploy.namespace"
     defn: "The deployment namespace within the target environment, injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.deploy.reason"
     defn: "A string describing why the deployment or rollback was triggered, injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.deploy.target_version"
     defn: "The version string of the component to be deployed or rolled back to, injected by the deploy orchestration system."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.event.action"
     defn: "The specific action associated with the triggering event (e.g., opened, synchronize, closed for pull request events). For event types with no action subtype, this value is identical to pipeline.event.name."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.circleci_actor_id"
     type: uuid
     domain: users
+    defn: "Identifies the CircleCI user that triggered the pipeline."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.context.github.pr_url"
     defn: "The HTML URL of the associated pull request: for push events, the open PR whose head branch was pushed to; for pull request events, the PR that triggered the event."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.context.github.sha"
     domain: git-shas
     defn: "Identifies the commit to which the notification about the pipeline outcome will be sent."
     private: true
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.context.stack.base.ref"
     domain: git-branches
     defn: "The name of the branch the pull request's stack targets."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.context.stack.position"
     type: uint
     defn: "The position of the pull request in its stack, counting from 1 at the bottom."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.context.stack.size"
     type: uint
     defn: "The number of pull requests in the stack."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.after"
     defn: "The HEAD SHA of the branch after the push, from the GitHub push webhook payload's after field. Populated only for push events."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.comment.body"
     defn: "The pull request comment body with leading/trailing whitespace removed, if a pipeline was triggered via PR comment. For pipelines triggered in other ways, this value is undefined."
     type: string
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.head_commit.url"
     defn: "The URL of the HEAD commit from the push webhook payload. Populated only for push events."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.label.name"
     defn: 'The name of the label applied to the pull request, from the GitHub webhook payload. Only present for pull_request events whose "action" field value is "labeled".'
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.base.ref"
     domain: git-branches
     defn: "The name of the base branch of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.base.sha"
     domain: git-shas
     defn: "The SHA of the HEAD of the base branch of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.draft"
     type: boolean
     defn: "Whether the pull request is in draft state, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.head.ref"
     domain: git-branches
     defn: "The name of the head branch of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.head.sha"
     domain: git-shas
     defn: "The SHA of the HEAD of the head branch of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.merged"
     type: boolean
     defn: "Whether the pull request has been merged, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.number"
     type: uint
     defn: "The numeric identifier of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.title"
     defn: "The title of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.pull_request.url"
     domain: urls
     defn: "The HTML URL of the pull request, from the GitHub webhook payload."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.event.github.ref"
     defn: "The full Git ref (e.g., refs/heads/main, refs/tags/v1.0) from the GitHub push webhook payload's ref field. Populated only for push events."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.repository.name"
     defn: "The repository name from the GitHub webhook payload's repository.name field."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.repository.owner.login"
     defn: "The owner's GitHub login from the webhook payload's repository.owner.login field."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.repository.url"
     defn: "The repository HTML URL from the GitHub webhook payload's repository.html_url field."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.sender.avatar_url"
     defn: "The avatar URL of the GitHub user who sent the event, from the webhook payload's sender.avatar_url field."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.sender.login"
     defn: "The GitHub login of the user who sent the event, from the webhook payload's sender.login field."
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.github.sender.type"
     defn: "The type of GitHub user that emitted the event triggering the pipeline. Possible values are User, Organization, and Bot."
     type: string
+    supported_providers: [github_app, github_server, github_oauth]
   - name: "pipeline.event.name"
     defn: "Normalized event name string indicating the trigger event type (e.g., push, pull_request, api, schedule)."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.provider_actor_id"
     defn: "Identifies the provider's user that triggered the pipeline."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.provider_login"
+    defn: "The login of the actor that triggered the pipeline: their vcs provider login for vcs events, or a CircleCI value for others, such as schedules and API calls."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.event.pull_request.base.ref"
     domain: git-branches
     defn: "The name of the base branch of the pull request."
+    supported_providers: [github_app, github_server]
   - name: "pipeline.git.base_revision"
+    defn: "The SHA the checkout branch pointed to before the change that triggered the pipeline."
+    supported_providers: [github_oauth, bitbucket_cloud]
   - name: "pipeline.git.branch"
     domain: git-branches
     defn: "Specifies the git branch from which to checkout the project source."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.branch.is_default"
     type: boolean
     defn: "Indicates that the git branch from which to checkout the project source is the repository's default branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.author_avatar_url"
     domain: urls
     defn: "The url of the avatar of the author of the last commit in the checkout branch."
     private: true
+    supported_providers: [github_app, github_server]
   - name: "pipeline.git.commit.author_date"
+    defn: "The author date of the last commit in the checkout branch."
+    supported_providers: [github_oauth, bitbucket_cloud, gitlab]
   - name: "pipeline.git.commit.author_email"
     domain: emails
     defn: "The email address of the author of the last commit in the checkout branch."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.author_login"
     defn: "The login name, at the vcs provider, of the author of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.author_name"
     defn: "The name of the author of the last commit in the checkout branch."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.body"
     defn: "The body of the message in the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.committer_date"
+    status: deprecation_planned
     deprecation_at: 2027-06-01
+    supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_email"
+    status: deprecation_planned
     deprecation_at: 2027-06-01
+    supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_login"
+    status: deprecation_planned
     deprecation_at: 2027-06-01
+    supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.committer_name"
+    status: deprecation_planned
     deprecation_at: 2027-06-01
+    supported_providers: [github_oauth, gitlab]
   - name: "pipeline.git.commit.subject"
     defn: "The subject of the message in the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.commit.url"
     domain: urls
     defn: "The vcs provider url of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.repo_id"
     defn: "The vcs provider's identifier for the checkout repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.git.repo_name"
     domain: git-repo-names
     defn: "The name of the checkout repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.git.repo_owner"
     defn: "The vcs provider's name for the owner of the checkout repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.git.repo_url"
     domain: urls
     defn: "The vcs provider url of the checkout repository."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.git.revision"
     domain: git-shas
     defn: "The SHA of the last commit in the checkout branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.git.ssh_checkout_url"
     domain: git-urls
     defn: "The git url of the repository hosted by the vcs provider."
     private: true
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.git.tag"
     domain: git-tags
     defn: "The name of the git tag being checked out. Not populated when checking out a branch."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.id"
     type: uuid
     domain: pipelines
     defn: "Identifies the triggered pipeline."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.integration_source"
     domain: providers
     defn: "The pipeline type determined by checkout provider (e.g., github_app, github, bitbucket, bitbucket_dc, gitlab)."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.name"
     defn: "Human-readable name of the pipeline definition."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.number"
     type: uint
     defn: "Monotonically incrementing integer scoped to the project, assigned at pipeline creation."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.parameters.*"
     defn: "The set of customer parameters that characterizes the pipeline. Multiple such entries can be present, with the wildcard being a non-empty string and the value a string, number, or boolean."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.project.git_url"
+    status: deprecation_planned
     domain: urls
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.project.slug"
     domain: project-slugs
     defn: "The unique slug for the project for which the pipeline is being run."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.project.type"
     domain: providers
     defn: "The type of the organization owning the project; one of github, circleci, or bitbucket."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.project.url"
     domain: urls
     defn: "The CircleCI URL of the project for which the pipeline is being run."
     private: true
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.schedule.id"
     type: uuid
     defn: "UUID of the schedule record that triggered the pipeline. Populated only for schedule-triggered pipelines."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.schedule.name"
+    status: deprecation_planned
     defn: "Human-readable name of the schedule that triggered the pipeline. Populated only for schedule-triggered pipelines."
     deprecation_at: 2027-07-01
     replaced_by: "pipeline.trigger.name"
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.trigger.id"
     type: uuid
     domain: triggers
     defn: "Identifies the trigger that initiated the pipeline."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.trigger.name"
     defn: "Names the trigger that initiated the pipeline."
     private: true
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger.received_at"
     type: timestamp
     defn: "The moment at which the event which triggered the pipeline was received."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.trigger.type"
     domain: providers
     defn: "Specifies the type of trigger that initiated the pipeline; one of github_app, github, bitbucket_dc, schedule, or webhook."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, forgejo]
   - name: "pipeline.trigger_parameters.circleci.actor_id"
+    status: deprecated
     type: uuid
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.circleci.config_source_id"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.circleci.event_action"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger_parameters.circleci.event_time"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.received_at"
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.circleci.event_type"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.name"
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.circleci.provider_actor_id"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger_parameters.circleci.provider_login"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.circleci.provider_name"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.circleci.trigger_id"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.circleci.trigger_type"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.type"
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.event.description"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger_parameters.event.title"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger_parameters.git.author_avatar_url"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.author_login"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.branch"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.git.checkout_sha"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.git.checkout_url"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.git.commit_author_email"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.commit_author_name"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.commit_message"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.default_branch"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.ref"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, gitlab]
   - name: "pipeline.trigger_parameters.git.repo_name"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.repo_owner"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.repo_url"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.git.tag"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server, origin, gitlab, forgejo]
   - name: "pipeline.trigger_parameters.github_app.action"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.branch"
+    status: deprecated
     deprecation_at: 2026-08-01
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.checkout_sha"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.git.revision"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_author_email"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_author_name"
+    status: deprecated
     deprecation_at: 2026-08-01
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_message"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.git.commit.body"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_sha"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.after"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_timestamp"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.received_at"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.commit_title"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.git.commit.subject"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.default_branch"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.forced"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.full_ref"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.label_name"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.owner"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.pull_request_draft"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.pull_request_head_sha"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.pull_request_merged"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.ref"
+    status: deprecated
     deprecation_at: 2026-08-01
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.repo_full_name"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.repo_id"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.repo_name"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.name"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.repo_url"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.url"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.tag"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.user_avatar"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.sender.avatar_url"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.user_id"
+    status: deprecated
     deprecation_at: 2026-08-01
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.user_name"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.provider_login"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.user_username"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.provider_login"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.web_url"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.event.github.repository.url"
+    supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.gitlab.action"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.branch"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.checkout_sha"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_author_email"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_author_name"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_message"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_sha"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_timestamp"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.commit_title"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.default_branch"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.is_fork_merge_request"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.project_id"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.ref"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.repo_name"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.repo_url"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.tag"
+    status: deprecated
     private: true
     deprecation_at: 2026-09-21
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.type"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.user_id"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.user_name"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.user_avatar"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.user_username"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.web_url"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.gitlab.x_gitlab_event_id"
+    status: deprecation_planned
     deprecation_at: 2027-03-01
+    supported_providers: [gitlab]
   - name: "pipeline.trigger_parameters.webhook.body"
     defn: "The request body of the custom webhook that triggered the pipeline run. This will be truncated if exceeds the maximum pipeline value length."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.trigger_source"
+    status: deprecated
     deprecation_at: 2026-08-01
     replaced_by: "pipeline.trigger.type"
     domain: trigger-sources
     defn: "The trigger source category indicating how the pipeline was initiated; one of webhook, api, scheduled_pipeline, or schedule (the last being specific to schedule workflows)."
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.event_type"
+    status: deprecation_planned
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.origin_repository_id"
+    status: deprecation_planned
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_oauth, bitbucket_cloud, gitlab]
   - name: "pipeline.vcs.origin_repository_url"
+    status: deprecation_planned
     domain: urls
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.repository_url"
+    status: deprecation_planned
     domain: urls
     defn: "The vcs provider url of the checkout source."
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.revision"
+    status: deprecation_planned
     domain: git-shas
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.target_repository_id"
+    status: deprecation_planned
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_oauth, bitbucket_cloud, gitlab]
   - name: "pipeline.vcs.target_repository_url"
+    status: deprecation_planned
     domain: urls
     private: true
     deprecation_at: 2027-07-01
     replaced_by: "pipeline.git.repo_url"
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]
   - name: "pipeline.vcs.type"
+    status: deprecation_planned
     domain: providers
     private: true
     deprecation_at: 2027-07-01
+    supported_providers: [github_app, github_server, github_oauth, bitbucket_cloud, origin, gitlab, forgejo]

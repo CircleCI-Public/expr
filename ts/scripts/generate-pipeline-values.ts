@@ -18,8 +18,10 @@ interface RawField {
   domain?: string;
   defn?: string;
   private?: boolean;
+  status?: string;
   deprecation_at?: string;
   replaced_by?: string;
+  supported_providers?: string[];
 }
 
 const { fields } = parse(readFileSync(source, 'utf8'), {
@@ -27,16 +29,60 @@ const { fields } = parse(readFileSync(source, 'utf8'), {
   schema: 'core',
 }) as { fields: RawField[] };
 
+const statusOf = (f: RawField) => f.status ?? 'active';
+
+const statuses = new Set(['active', 'deprecation_planned', 'deprecated']);
+const providers = new Set([
+  'github_app',
+  'github_server',
+  'github_oauth',
+  'bitbucket_cloud',
+  'origin',
+  'gitlab',
+  'forgejo',
+]);
+for (const f of fields) {
+  const status = statusOf(f);
+  if (!statuses.has(status)) {
+    throw new Error(`${f.name}: unknown status ${status}`);
+  }
+  if (status === 'active' && f.deprecation_at !== undefined) {
+    throw new Error(`${f.name}: an active field cannot have a deprecation_at`);
+  }
+  if (status !== 'active' && f.deprecation_at === undefined) {
+    throw new Error(`${f.name}: a ${status} field must have a deprecation_at`);
+  }
+  if (status === 'active' && f.replaced_by !== undefined) {
+    throw new Error(`${f.name}: an active field cannot be replaced_by another`);
+  }
+  if (status === 'active' && f.defn === undefined) {
+    throw new Error(`${f.name}: an active field must have a defn`);
+  }
+  if (f.supported_providers === undefined) {
+    throw new Error(`${f.name}: supported_providers must be set`);
+  }
+  for (const p of f.supported_providers) {
+    if (!providers.has(p)) {
+      throw new Error(`${f.name}: unknown provider ${p}`);
+    }
+  }
+  if (new Set(f.supported_providers).size !== f.supported_providers.length) {
+    throw new Error(`${f.name}: duplicate supported_providers`);
+  }
+}
+
 const generated = fields.map((f) => ({
   name: f.name,
   type: f.type ?? 'string',
   ...(f.domain === undefined ? {} : { domain: f.domain }),
   ...(f.defn === undefined ? {} : { description: f.defn }),
   ...(f.private === true ? { private: true } : {}),
+  status: statusOf(f),
   ...(f.deprecation_at === undefined
     ? {}
     : { deprecatedAt: String(f.deprecation_at) }),
   ...(f.replaced_by === undefined ? {} : { replacedBy: f.replaced_by }),
+  supportedProviders: f.supported_providers,
 }));
 
 writeFileSync(
