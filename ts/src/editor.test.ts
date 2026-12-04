@@ -175,7 +175,7 @@ describe('diagnose', () => {
     });
     assert.deepEqual(
       diagnose(
-        'pipeline.git.branch == "main" and pipeline.parameters.deploy and pipeline.vcs.type == "github" and pipeline.trigger_parameters.gitlab.branch == "main"',
+        'pipeline.git.branch == "main" and pipeline.parameters.deploy and pipeline.trigger_source == "webhook" and pipeline.trigger_parameters.gitlab.branch == "main"',
         { variables },
       ).map((d) => d.severity),
       ['warning', 'info'],
