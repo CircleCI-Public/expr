@@ -577,6 +577,7 @@ fields:
   - name: "pipeline.trigger_parameters.github_app.user_id"
     status: deprecated
     deprecation_at: 2026-08-01
+    replaced_by: "pipeline.event.provider_actor_id"
     supported_providers: [github_app, github_server]
   - name: "pipeline.trigger_parameters.github_app.user_name"
     status: deprecated
