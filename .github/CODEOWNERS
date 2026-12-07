@@ -1,1 +1,7 @@
 * @CircleCI-Public/leads-foundational-tech
+
+# Pipeline values registry and its Go and TS bindings
+/domains/pipeline_values.go                                         @CircleCI-Public/sources-of-change @CircleCI-Public/leads-foundational-tech
+/domains/resources/com/circleci/expr/domains/pipeline-values.yml    @CircleCI-Public/sources-of-change @CircleCI-Public/leads-foundational-tech
+/ts/scripts/generate-pipeline-values.ts                             @CircleCI-Public/sources-of-change @CircleCI-Public/leads-foundational-tech
+/ts/src/pipeline-values*.ts
