@@ -4,8 +4,8 @@ import _ "embed"
 
 // The raw contents of the pipeline values yaml.
 //
-// This is used by soc-integrations to help control and validate the
-// pipeline values delivered to the builds-service.
+// Services that produce pipeline values use it to control and validate
+// them.
 //
 //go:embed resources/com/circleci/expr/domains/pipeline-values.yml
 var PipelineValues []byte
