@@ -62,7 +62,7 @@ export const pipelineValueFields: readonly PipelineValueField[] = [
   {
     name: 'pipeline.config.pinned',
     type: 'boolean',
-    description: "Whether the pipeline's config ref is pinned.",
+    description: "Indicates if the pipeline's config ref is pinned.",
     status: 'active',
     supportedProviders: ['github_app', 'github_server', 'origin', 'forgejo'],
   },

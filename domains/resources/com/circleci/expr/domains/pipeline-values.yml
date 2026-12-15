@@ -36,7 +36,7 @@ fields:
     supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.pinned"
     type: boolean
-    defn: "Whether the pipeline's config ref is pinned."
+    defn: "Indicates if the pipeline's config ref is pinned."
     supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.sha"
     defn: "The Git SHA of the commit from which the configuration file was fetched."
