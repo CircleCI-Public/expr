@@ -34,6 +34,10 @@ fields:
   - name: "pipeline.config.file_type"
     defn: "The config file type, defaults to circleci."
     supported_providers: [github_app, github_server, origin, forgejo]
+  - name: "pipeline.config.pinned"
+    type: boolean
+    defn: "Whether the pipeline's config ref is pinned."
+    supported_providers: [github_app, github_server, origin, forgejo]
   - name: "pipeline.config.sha"
     defn: "The Git SHA of the commit from which the configuration file was fetched."
     supported_providers: [github_app, github_server, origin, forgejo]
